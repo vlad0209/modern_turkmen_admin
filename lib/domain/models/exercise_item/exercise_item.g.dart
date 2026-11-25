@@ -8,8 +8,9 @@ part of 'exercise_item.dart';
 
 _ExerciseItem _$ExerciseItemFromJson(Map<String, dynamic> json) =>
     _ExerciseItem(
-      options:
-          (json['options'] as List<dynamic>).map((e) => e as String).toList(),
+      options: (json['options'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
       sentence: json['sentence'] as String,
       sound: json['sound'] as String?,
       translation: json['translation'] as String,

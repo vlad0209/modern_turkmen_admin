@@ -10,20 +10,20 @@ part of 'tutorials_list_view_model.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(TutorialsListViewModel)
-const tutorialsListViewModelProvider = TutorialsListViewModelProvider._();
+final tutorialsListViewModelProvider = TutorialsListViewModelProvider._();
 
 final class TutorialsListViewModelProvider
     extends $StreamNotifierProvider<TutorialsListViewModel, List<Tutorial>> {
-  const TutorialsListViewModelProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'tutorialsListViewModelProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  TutorialsListViewModelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tutorialsListViewModelProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$tutorialsListViewModelHash();
@@ -41,14 +41,16 @@ abstract class _$TutorialsListViewModel
   Stream<List<Tutorial>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<Tutorial>>, List<Tutorial>>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<AsyncValue<List<Tutorial>>, List<Tutorial>>,
-        AsyncValue<List<Tutorial>>,
-        Object?,
-        Object?>;
-    element.handleValue(ref, created);
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Tutorial>>, List<Tutorial>>,
+              AsyncValue<List<Tutorial>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
   }
 }

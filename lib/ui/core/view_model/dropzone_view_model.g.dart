@@ -10,24 +10,20 @@ part of 'dropzone_view_model.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(DropzoneViewModel)
-const dropzoneViewModelProvider = DropzoneViewModelFamily._();
+final dropzoneViewModelProvider = DropzoneViewModelFamily._();
 
 final class DropzoneViewModelProvider
     extends $NotifierProvider<DropzoneViewModel, DropzoneUiState> {
-  const DropzoneViewModelProvider._(
-      {required DropzoneViewModelFamily super.from,
-      required (
-        List<String>,
-        bool,
-      )
-          super.argument})
-      : super(
-          retry: null,
-          name: r'dropzoneViewModelProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  DropzoneViewModelProvider._({
+    required DropzoneViewModelFamily super.from,
+    required (List<String>, bool) super.argument,
+  }) : super(
+         retry: null,
+         name: r'dropzoneViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$dropzoneViewModelHash();
@@ -67,61 +63,46 @@ String _$dropzoneViewModelHash() => r'9d9e4972cdd0b6b1bd8a7d9463a60f57e06311a5';
 final class DropzoneViewModelFamily extends $Family
     with
         $ClassFamilyOverride<
-            DropzoneViewModel,
-            DropzoneUiState,
-            DropzoneUiState,
-            DropzoneUiState,
-            (
-              List<String>,
-              bool,
-            )> {
-  const DropzoneViewModelFamily._()
-      : super(
-          retry: null,
-          name: r'dropzoneViewModelProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: true,
-        );
+          DropzoneViewModel,
+          DropzoneUiState,
+          DropzoneUiState,
+          DropzoneUiState,
+          (List<String>, bool)
+        > {
+  DropzoneViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'dropzoneViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
-  DropzoneViewModelProvider call(
-    List<String> mime,
-    bool multiple,
-  ) =>
-      DropzoneViewModelProvider._(argument: (
-        mime,
-        multiple,
-      ), from: this);
+  DropzoneViewModelProvider call(List<String> mime, bool multiple) =>
+      DropzoneViewModelProvider._(argument: (mime, multiple), from: this);
 
   @override
   String toString() => r'dropzoneViewModelProvider';
 }
 
 abstract class _$DropzoneViewModel extends $Notifier<DropzoneUiState> {
-  late final _$args = ref.$arg as (
-    List<String>,
-    bool,
-  );
+  late final _$args = ref.$arg as (List<String>, bool);
   List<String> get mime => _$args.$1;
   bool get multiple => _$args.$2;
 
-  DropzoneUiState build(
-    List<String> mime,
-    bool multiple,
-  );
+  DropzoneUiState build(List<String> mime, bool multiple);
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(
-      _$args.$1,
-      _$args.$2,
-    );
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<DropzoneUiState, DropzoneUiState>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<DropzoneUiState, DropzoneUiState>,
-        DropzoneUiState,
-        Object?,
-        Object?>;
-    element.handleValue(ref, created);
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<DropzoneUiState, DropzoneUiState>,
+              DropzoneUiState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
   }
 }

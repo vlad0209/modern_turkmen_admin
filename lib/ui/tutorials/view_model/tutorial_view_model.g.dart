@@ -10,20 +10,20 @@ part of 'tutorial_view_model.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(TutorialViewModel)
-const tutorialViewModelProvider = TutorialViewModelFamily._();
+final tutorialViewModelProvider = TutorialViewModelFamily._();
 
 final class TutorialViewModelProvider
     extends $AsyncNotifierProvider<TutorialViewModel, Tutorial?> {
-  const TutorialViewModelProvider._(
-      {required TutorialViewModelFamily super.from,
-      required String? super.argument})
-      : super(
-          retry: null,
-          name: r'tutorialViewModelProvider',
-          isAutoDispose: true,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+  TutorialViewModelProvider._({
+    required TutorialViewModelFamily super.from,
+    required String? super.argument,
+  }) : super(
+         retry: null,
+         name: r'tutorialViewModelProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$tutorialViewModelHash();
@@ -54,20 +54,23 @@ String _$tutorialViewModelHash() => r'f1d1cb218a7e43555eb0b435762e2f31890d3700';
 
 final class TutorialViewModelFamily extends $Family
     with
-        $ClassFamilyOverride<TutorialViewModel, AsyncValue<Tutorial?>,
-            Tutorial?, FutureOr<Tutorial?>, String?> {
-  const TutorialViewModelFamily._()
-      : super(
-          retry: null,
-          name: r'tutorialViewModelProvider',
-          dependencies: null,
-          $allTransitiveDependencies: null,
-          isAutoDispose: true,
-        );
+        $ClassFamilyOverride<
+          TutorialViewModel,
+          AsyncValue<Tutorial?>,
+          Tutorial?,
+          FutureOr<Tutorial?>,
+          String?
+        > {
+  TutorialViewModelFamily._()
+    : super(
+        retry: null,
+        name: r'tutorialViewModelProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
 
-  TutorialViewModelProvider call(
-    String? tutorialId,
-  ) =>
+  TutorialViewModelProvider call(String? tutorialId) =>
       TutorialViewModelProvider._(argument: tutorialId, from: this);
 
   @override
@@ -78,21 +81,19 @@ abstract class _$TutorialViewModel extends $AsyncNotifier<Tutorial?> {
   late final _$args = ref.$arg as String?;
   String? get tutorialId => _$args;
 
-  FutureOr<Tutorial?> build(
-    String? tutorialId,
-  );
+  FutureOr<Tutorial?> build(String? tutorialId);
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(
-      _$args,
-    );
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<Tutorial?>, Tutorial?>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<AsyncValue<Tutorial?>, Tutorial?>,
-        AsyncValue<Tutorial?>,
-        Object?,
-        Object?>;
-    element.handleValue(ref, created);
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<Tutorial?>, Tutorial?>,
+              AsyncValue<Tutorial?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

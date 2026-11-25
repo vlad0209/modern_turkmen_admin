@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'tutorial.dart';
@@ -9,521 +9,301 @@ part of 'tutorial.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$Tutorial {
-  String get id;
-  String get titleEn;
-  String get titleRu;
-  String? get thumbUrl;
-  String? get imageUrl;
-  String? get contentEn;
-  String? get contentRu;
-  bool get publicEn;
-  bool get publicRu;
 
-  /// Create a copy of Tutorial
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $TutorialCopyWith<Tutorial> get copyWith =>
-      _$TutorialCopyWithImpl<Tutorial>(this as Tutorial, _$identity);
+ String get id; String get titleEn; String get titleRu; String? get thumbUrl; String? get imageUrl; String? get contentEn; String? get contentRu; bool get publicEn; bool get publicRu;
+/// Create a copy of Tutorial
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TutorialCopyWith<Tutorial> get copyWith => _$TutorialCopyWithImpl<Tutorial>(this as Tutorial, _$identity);
 
   /// Serializes this Tutorial to a JSON map.
   Map<String, dynamic> toJson();
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is Tutorial &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.titleEn, titleEn) || other.titleEn == titleEn) &&
-            (identical(other.titleRu, titleRu) || other.titleRu == titleRu) &&
-            (identical(other.thumbUrl, thumbUrl) ||
-                other.thumbUrl == thumbUrl) &&
-            (identical(other.imageUrl, imageUrl) ||
-                other.imageUrl == imageUrl) &&
-            (identical(other.contentEn, contentEn) ||
-                other.contentEn == contentEn) &&
-            (identical(other.contentRu, contentRu) ||
-                other.contentRu == contentRu) &&
-            (identical(other.publicEn, publicEn) ||
-                other.publicEn == publicEn) &&
-            (identical(other.publicRu, publicRu) ||
-                other.publicRu == publicRu));
-  }
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, titleEn, titleRu, thumbUrl,
-      imageUrl, contentEn, contentRu, publicEn, publicRu);
+@override
+bool operator ==(Object other) {
+  final _this = this as Tutorial;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tutorial&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.titleEn, _this.titleEn) || other.titleEn == _this.titleEn)&&(identical(other.titleRu, _this.titleRu) || other.titleRu == _this.titleRu)&&(identical(other.thumbUrl, _this.thumbUrl) || other.thumbUrl == _this.thumbUrl)&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.contentEn, _this.contentEn) || other.contentEn == _this.contentEn)&&(identical(other.contentRu, _this.contentRu) || other.contentRu == _this.contentRu)&&(identical(other.publicEn, _this.publicEn) || other.publicEn == _this.publicEn)&&(identical(other.publicRu, _this.publicRu) || other.publicRu == _this.publicRu));
+}
 
-  @override
-  String toString() {
-    return 'Tutorial(id: $id, titleEn: $titleEn, titleRu: $titleRu, thumbUrl: $thumbUrl, imageUrl: $imageUrl, contentEn: $contentEn, contentRu: $contentRu, publicEn: $publicEn, publicRu: $publicRu)';
-  }
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Tutorial;
+  return Object.hash(runtimeType,_this.id,_this.titleEn,_this.titleRu,_this.thumbUrl,_this.imageUrl,_this.contentEn,_this.contentRu,_this.publicEn,_this.publicRu);
+}
+
+@override
+String toString() {
+  final _this = this as Tutorial;
+  return 'Tutorial(id: ${_this.id}, titleEn: ${_this.titleEn}, titleRu: ${_this.titleRu}, thumbUrl: ${_this.thumbUrl}, imageUrl: ${_this.imageUrl}, contentEn: ${_this.contentEn}, contentRu: ${_this.contentRu}, publicEn: ${_this.publicEn}, publicRu: ${_this.publicRu})';
+}
+
+
 }
 
 /// @nodoc
-abstract mixin class $TutorialCopyWith<$Res> {
-  factory $TutorialCopyWith(Tutorial value, $Res Function(Tutorial) _then) =
-      _$TutorialCopyWithImpl;
-  @useResult
-  $Res call(
-      {String id,
-      String titleEn,
-      String titleRu,
-      String? thumbUrl,
-      String? imageUrl,
-      String? contentEn,
-      String? contentRu,
-      bool publicEn,
-      bool publicRu});
-}
+abstract mixin class $TutorialCopyWith<$Res>  {
+  factory $TutorialCopyWith(Tutorial value, $Res Function(Tutorial) _then) = _$TutorialCopyWithImpl;
+@useResult
+$Res call({
+ String id, String titleEn, String titleRu, String? thumbUrl, String? imageUrl, String? contentEn, String? contentRu, bool publicEn, bool publicRu
+});
 
+
+
+
+}
 /// @nodoc
-class _$TutorialCopyWithImpl<$Res> implements $TutorialCopyWith<$Res> {
+class _$TutorialCopyWithImpl<$Res>
+    implements $TutorialCopyWith<$Res> {
   _$TutorialCopyWithImpl(this._self, this._then);
 
   final Tutorial _self;
   final $Res Function(Tutorial) _then;
 
-  /// Create a copy of Tutorial
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? titleEn = null,
-    Object? titleRu = null,
-    Object? thumbUrl = freezed,
-    Object? imageUrl = freezed,
-    Object? contentEn = freezed,
-    Object? contentRu = freezed,
-    Object? publicEn = null,
-    Object? publicRu = null,
-  }) {
-    return _then(_self.copyWith(
-      id: null == id
-          ? _self.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      titleEn: null == titleEn
-          ? _self.titleEn
-          : titleEn // ignore: cast_nullable_to_non_nullable
-              as String,
-      titleRu: null == titleRu
-          ? _self.titleRu
-          : titleRu // ignore: cast_nullable_to_non_nullable
-              as String,
-      thumbUrl: freezed == thumbUrl
-          ? _self.thumbUrl
-          : thumbUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      imageUrl: freezed == imageUrl
-          ? _self.imageUrl
-          : imageUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      contentEn: freezed == contentEn
-          ? _self.contentEn
-          : contentEn // ignore: cast_nullable_to_non_nullable
-              as String?,
-      contentRu: freezed == contentRu
-          ? _self.contentRu
-          : contentRu // ignore: cast_nullable_to_non_nullable
-              as String?,
-      publicEn: null == publicEn
-          ? _self.publicEn
-          : publicEn // ignore: cast_nullable_to_non_nullable
-              as bool,
-      publicRu: null == publicRu
-          ? _self.publicRu
-          : publicRu // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
-  }
+/// Create a copy of Tutorial
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? titleEn = null,Object? titleRu = null,Object? thumbUrl = freezed,Object? imageUrl = freezed,Object? contentEn = freezed,Object? contentRu = freezed,Object? publicEn = null,Object? publicRu = null,}) {
+  return _then(Tutorial(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
+as String,titleRu: null == titleRu ? _self.titleRu : titleRu // ignore: cast_nullable_to_non_nullable
+as String,thumbUrl: freezed == thumbUrl ? _self.thumbUrl : thumbUrl // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,contentEn: freezed == contentEn ? _self.contentEn : contentEn // ignore: cast_nullable_to_non_nullable
+as String?,contentRu: freezed == contentRu ? _self.contentRu : contentRu // ignore: cast_nullable_to_non_nullable
+as String?,publicEn: null == publicEn ? _self.publicEn : publicEn // ignore: cast_nullable_to_non_nullable
+as bool,publicRu: null == publicRu ? _self.publicRu : publicRu // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
 }
+
+}
+
 
 /// Adds pattern-matching-related methods to [Tutorial].
 extension TutorialPatterns on Tutorial {
-  /// A variant of `map` that fallback to returning `orElse`.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case _:
-  ///     return orElse();
-  /// }
-  /// ```
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>(
-    TResult Function(_Tutorial value)? $default, {
-    required TResult orElse(),
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _Tutorial() when $default != null:
-        return $default(_that);
-      case _:
-        return orElse();
-    }
-  }
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Tutorial value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Tutorial() when $default != null:
+return $default(_that);case _:
+  return orElse();
 
-  /// A `switch`-like method, using callbacks.
-  ///
-  /// Callbacks receives the raw object, upcasted.
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case final Subclass2 value:
-  ///     return ...;
-  /// }
-  /// ```
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>(
-    TResult Function(_Tutorial value) $default,
-  ) {
-    final _that = this;
-    switch (_that) {
-      case _Tutorial():
-        return $default(_that);
-      case _:
-        throw StateError('Unexpected subclass');
-    }
-  }
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Tutorial value)  $default,){
+final _that = this;
+switch (_that) {
+case _Tutorial():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
 
-  /// A variant of `map` that fallback to returning `null`.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case _:
-  ///     return null;
-  /// }
-  /// ```
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>(
-    TResult? Function(_Tutorial value)? $default,
-  ) {
-    final _that = this;
-    switch (_that) {
-      case _Tutorial() when $default != null:
-        return $default(_that);
-      case _:
-        return null;
-    }
-  }
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Tutorial value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Tutorial() when $default != null:
+return $default(_that);case _:
+  return null;
 
-  /// A variant of `when` that fallback to an `orElse` callback.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case _:
-  ///     return orElse();
-  /// }
-  /// ```
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            String id,
-            String titleEn,
-            String titleRu,
-            String? thumbUrl,
-            String? imageUrl,
-            String? contentEn,
-            String? contentRu,
-            bool publicEn,
-            bool publicRu)?
-        $default, {
-    required TResult orElse(),
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _Tutorial() when $default != null:
-        return $default(
-            _that.id,
-            _that.titleEn,
-            _that.titleRu,
-            _that.thumbUrl,
-            _that.imageUrl,
-            _that.contentEn,
-            _that.contentRu,
-            _that.publicEn,
-            _that.publicRu);
-      case _:
-        return orElse();
-    }
-  }
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String titleEn,  String titleRu,  String? thumbUrl,  String? imageUrl,  String? contentEn,  String? contentRu,  bool publicEn,  bool publicRu)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Tutorial() when $default != null:
+return $default(_that.id,_that.titleEn,_that.titleRu,_that.thumbUrl,_that.imageUrl,_that.contentEn,_that.contentRu,_that.publicEn,_that.publicRu);case _:
+  return orElse();
 
-  /// A `switch`-like method, using callbacks.
-  ///
-  /// As opposed to `map`, this offers destructuring.
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case Subclass2(:final field2):
-  ///     return ...;
-  /// }
-  /// ```
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>(
-    TResult Function(
-            String id,
-            String titleEn,
-            String titleRu,
-            String? thumbUrl,
-            String? imageUrl,
-            String? contentEn,
-            String? contentRu,
-            bool publicEn,
-            bool publicRu)
-        $default,
-  ) {
-    final _that = this;
-    switch (_that) {
-      case _Tutorial():
-        return $default(
-            _that.id,
-            _that.titleEn,
-            _that.titleRu,
-            _that.thumbUrl,
-            _that.imageUrl,
-            _that.contentEn,
-            _that.contentRu,
-            _that.publicEn,
-            _that.publicRu);
-      case _:
-        throw StateError('Unexpected subclass');
-    }
-  }
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String titleEn,  String titleRu,  String? thumbUrl,  String? imageUrl,  String? contentEn,  String? contentRu,  bool publicEn,  bool publicRu)  $default,) {final _that = this;
+switch (_that) {
+case _Tutorial():
+return $default(_that.id,_that.titleEn,_that.titleRu,_that.thumbUrl,_that.imageUrl,_that.contentEn,_that.contentRu,_that.publicEn,_that.publicRu);case _:
+  throw StateError('Unexpected subclass');
 
-  /// A variant of `when` that fallback to returning `null`
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case _:
-  ///     return null;
-  /// }
-  /// ```
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            String id,
-            String titleEn,
-            String titleRu,
-            String? thumbUrl,
-            String? imageUrl,
-            String? contentEn,
-            String? contentRu,
-            bool publicEn,
-            bool publicRu)?
-        $default,
-  ) {
-    final _that = this;
-    switch (_that) {
-      case _Tutorial() when $default != null:
-        return $default(
-            _that.id,
-            _that.titleEn,
-            _that.titleRu,
-            _that.thumbUrl,
-            _that.imageUrl,
-            _that.contentEn,
-            _that.contentRu,
-            _that.publicEn,
-            _that.publicRu);
-      case _:
-        return null;
-    }
-  }
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String titleEn,  String titleRu,  String? thumbUrl,  String? imageUrl,  String? contentEn,  String? contentRu,  bool publicEn,  bool publicRu)?  $default,) {final _that = this;
+switch (_that) {
+case _Tutorial() when $default != null:
+return $default(_that.id,_that.titleEn,_that.titleRu,_that.thumbUrl,_that.imageUrl,_that.contentEn,_that.contentRu,_that.publicEn,_that.publicRu);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
+
 class _Tutorial implements Tutorial {
-  const _Tutorial(
-      {required this.id,
-      required this.titleEn,
-      required this.titleRu,
-      required this.thumbUrl,
-      required this.imageUrl,
-      required this.contentEn,
-      required this.contentRu,
-      required this.publicEn,
-      required this.publicRu});
-  factory _Tutorial.fromJson(Map<String, dynamic> json) =>
-      _$TutorialFromJson(json);
+  const _Tutorial({required this.id, required this.titleEn, required this.titleRu, required this.thumbUrl, required this.imageUrl, required this.contentEn, required this.contentRu, required this.publicEn, required this.publicRu});
+  factory _Tutorial.fromJson(Map<String, dynamic> json) => _$TutorialFromJson(json);
 
-  @override
-  final String id;
-  @override
-  final String titleEn;
-  @override
-  final String titleRu;
-  @override
-  final String? thumbUrl;
-  @override
-  final String? imageUrl;
-  @override
-  final String? contentEn;
-  @override
-  final String? contentRu;
-  @override
-  final bool publicEn;
-  @override
-  final bool publicRu;
+@override final  String id;
+@override final  String titleEn;
+@override final  String titleRu;
+@override final  String? thumbUrl;
+@override final  String? imageUrl;
+@override final  String? contentEn;
+@override final  String? contentRu;
+@override final  bool publicEn;
+@override final  bool publicRu;
 
-  /// Create a copy of Tutorial
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$TutorialCopyWith<_Tutorial> get copyWith =>
-      __$TutorialCopyWithImpl<_Tutorial>(this, _$identity);
+/// Create a copy of Tutorial
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TutorialCopyWith<_Tutorial> get copyWith => __$TutorialCopyWithImpl<_Tutorial>(this, _$identity);
 
-  @override
-  Map<String, dynamic> toJson() {
-    return _$TutorialToJson(
-      this,
-    );
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$TutorialToJson(this, );
+}
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _Tutorial &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.titleEn, titleEn) || other.titleEn == titleEn) &&
-            (identical(other.titleRu, titleRu) || other.titleRu == titleRu) &&
-            (identical(other.thumbUrl, thumbUrl) ||
-                other.thumbUrl == thumbUrl) &&
-            (identical(other.imageUrl, imageUrl) ||
-                other.imageUrl == imageUrl) &&
-            (identical(other.contentEn, contentEn) ||
-                other.contentEn == contentEn) &&
-            (identical(other.contentRu, contentRu) ||
-                other.contentRu == contentRu) &&
-            (identical(other.publicEn, publicEn) ||
-                other.publicEn == publicEn) &&
-            (identical(other.publicRu, publicRu) ||
-                other.publicRu == publicRu));
-  }
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tutorial&&(identical(other.id, id) || other.id == id)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleRu, titleRu) || other.titleRu == titleRu)&&(identical(other.thumbUrl, thumbUrl) || other.thumbUrl == thumbUrl)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.contentEn, contentEn) || other.contentEn == contentEn)&&(identical(other.contentRu, contentRu) || other.contentRu == contentRu)&&(identical(other.publicEn, publicEn) || other.publicEn == publicEn)&&(identical(other.publicRu, publicRu) || other.publicRu == publicRu));
+}
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, titleEn, titleRu, thumbUrl,
-      imageUrl, contentEn, contentRu, publicEn, publicRu);
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,titleEn,titleRu,thumbUrl,imageUrl,contentEn,contentRu,publicEn,publicRu);
+}
 
-  @override
-  String toString() {
+@override
+String toString() {
     return 'Tutorial(id: $id, titleEn: $titleEn, titleRu: $titleRu, thumbUrl: $thumbUrl, imageUrl: $imageUrl, contentEn: $contentEn, contentRu: $contentRu, publicEn: $publicEn, publicRu: $publicRu)';
-  }
+}
+
+
 }
 
 /// @nodoc
-abstract mixin class _$TutorialCopyWith<$Res>
-    implements $TutorialCopyWith<$Res> {
-  factory _$TutorialCopyWith(_Tutorial value, $Res Function(_Tutorial) _then) =
-      __$TutorialCopyWithImpl;
-  @override
-  @useResult
-  $Res call(
-      {String id,
-      String titleEn,
-      String titleRu,
-      String? thumbUrl,
-      String? imageUrl,
-      String? contentEn,
-      String? contentRu,
-      bool publicEn,
-      bool publicRu});
-}
+abstract mixin class _$TutorialCopyWith<$Res> implements $TutorialCopyWith<$Res> {
+  factory _$TutorialCopyWith(_Tutorial value, $Res Function(_Tutorial) _then) = __$TutorialCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String titleEn, String titleRu, String? thumbUrl, String? imageUrl, String? contentEn, String? contentRu, bool publicEn, bool publicRu
+});
 
+
+
+
+}
 /// @nodoc
-class __$TutorialCopyWithImpl<$Res> implements _$TutorialCopyWith<$Res> {
+class __$TutorialCopyWithImpl<$Res>
+    implements _$TutorialCopyWith<$Res> {
   __$TutorialCopyWithImpl(this._self, this._then);
 
   final _Tutorial _self;
   final $Res Function(_Tutorial) _then;
 
-  /// Create a copy of Tutorial
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? id = null,
-    Object? titleEn = null,
-    Object? titleRu = null,
-    Object? thumbUrl = freezed,
-    Object? imageUrl = freezed,
-    Object? contentEn = freezed,
-    Object? contentRu = freezed,
-    Object? publicEn = null,
-    Object? publicRu = null,
-  }) {
-    return _then(_Tutorial(
-      id: null == id
-          ? _self.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      titleEn: null == titleEn
-          ? _self.titleEn
-          : titleEn // ignore: cast_nullable_to_non_nullable
-              as String,
-      titleRu: null == titleRu
-          ? _self.titleRu
-          : titleRu // ignore: cast_nullable_to_non_nullable
-              as String,
-      thumbUrl: freezed == thumbUrl
-          ? _self.thumbUrl
-          : thumbUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      imageUrl: freezed == imageUrl
-          ? _self.imageUrl
-          : imageUrl // ignore: cast_nullable_to_non_nullable
-              as String?,
-      contentEn: freezed == contentEn
-          ? _self.contentEn
-          : contentEn // ignore: cast_nullable_to_non_nullable
-              as String?,
-      contentRu: freezed == contentRu
-          ? _self.contentRu
-          : contentRu // ignore: cast_nullable_to_non_nullable
-              as String?,
-      publicEn: null == publicEn
-          ? _self.publicEn
-          : publicEn // ignore: cast_nullable_to_non_nullable
-              as bool,
-      publicRu: null == publicRu
-          ? _self.publicRu
-          : publicRu // ignore: cast_nullable_to_non_nullable
-              as bool,
-    ));
-  }
+/// Create a copy of Tutorial
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? titleEn = null,Object? titleRu = null,Object? thumbUrl = freezed,Object? imageUrl = freezed,Object? contentEn = freezed,Object? contentRu = freezed,Object? publicEn = null,Object? publicRu = null,}) {
+  return _then(_Tutorial(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,titleEn: null == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
+as String,titleRu: null == titleRu ? _self.titleRu : titleRu // ignore: cast_nullable_to_non_nullable
+as String,thumbUrl: freezed == thumbUrl ? _self.thumbUrl : thumbUrl // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,contentEn: freezed == contentEn ? _self.contentEn : contentEn // ignore: cast_nullable_to_non_nullable
+as String?,contentRu: freezed == contentRu ? _self.contentRu : contentRu // ignore: cast_nullable_to_non_nullable
+as String?,publicEn: null == publicEn ? _self.publicEn : publicEn // ignore: cast_nullable_to_non_nullable
+as bool,publicRu: null == publicRu ? _self.publicRu : publicRu // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
 }
 
 // dart format on

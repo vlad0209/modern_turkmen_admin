@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:modern_turkmen_admin/data/repositories/audio/audio_repository_remote.dart';
 import 'package:modern_turkmen_admin/data/repositories/file/file_repository_storage.dart';
 import 'package:modern_turkmen_admin/data/services/image_picker_service.dart';
@@ -70,31 +71,36 @@ AudioPlayerService audioPlayerService(Ref ref) {
 @riverpod
 AuthRepository authRepository(Ref ref) {
   return AuthRepositoryFirebase(
-      authService: ref.watch(authServiceProvider),
-      firestoreService: ref.watch(firestoreServiceProvider));
+    authService: ref.watch(authServiceProvider),
+    firestoreService: ref.watch(firestoreServiceProvider),
+  );
 }
 
 @riverpod
 FileRepository fileRepository(Ref ref) {
   return FileRepositoryStorage(
-      firebaseStorageService: ref.watch(firebaseStorageServiceProvider),
-      imagePickerService: ref.watch(imagePickerServiceProvider));
+    firebaseStorageService: ref.watch(firebaseStorageServiceProvider),
+    imagePickerService: ref.watch(imagePickerServiceProvider),
+  );
 }
 
 @riverpod
 ExerciseRepository exerciseRepository(Ref ref) {
   return ExerciseRepositoryFirestore(
-      firestoreService: ref.watch(firestoreServiceProvider));
+    firestoreService: ref.watch(firestoreServiceProvider),
+  );
 }
 
 @riverpod
 TutorialRepository tutorialRepository(Ref ref) {
   return TutorialRepositoryFirestore(
-      firestoreService: ref.watch(firestoreServiceProvider));
+    firestoreService: ref.watch(firestoreServiceProvider),
+  );
 }
 
 @riverpod
 AudioRepository audioRepository(Ref ref) {
   return AudioRepositoryRemote(
-      audioPlayerService: ref.watch(audioPlayerServiceProvider));
+    audioPlayerService: ref.watch(audioPlayerServiceProvider),
+  );
 }
