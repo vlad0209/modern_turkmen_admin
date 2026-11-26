@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_turkmen_admin/ui/core/ui/dropzone.dart';
 
 class ExerciseItemController {
@@ -10,12 +10,13 @@ class ExerciseItemController {
   String solution;
   String translation;
 
-  ExerciseItemController(
-      {required this.soundUrl,
-      required this.options,
-      required this.sentence,
-      required this.solution,
-      required this.translation});
+  ExerciseItemController({
+    required this.soundUrl,
+    required this.options,
+    required this.sentence,
+    required this.solution,
+    required this.translation,
+  });
 }
 
 class ExerciseItemWidget extends StatefulWidget {
@@ -26,14 +27,15 @@ class ExerciseItemWidget extends StatefulWidget {
   final Function pauseAudio;
   final Function resumeAudio;
 
-  const ExerciseItemWidget(
-      {super.key,
-      required this.onRemove,
-      required this.controller,
-      required this.setSourceUrl,
-      required this.onPlayerStateChanged,
-      required this.pauseAudio,
-      required this.resumeAudio});
+  const ExerciseItemWidget({
+    super.key,
+    required this.onRemove,
+    required this.controller,
+    required this.setSourceUrl,
+    required this.onPlayerStateChanged,
+    required this.pauseAudio,
+    required this.resumeAudio,
+  });
 
   @override
   State<ExerciseItemWidget> createState() => _ExerciseItemWidgetState();
@@ -68,47 +70,51 @@ class _ExerciseItemWidgetState extends State<ExerciseItemWidget> {
           child: Row(
             children: [
               SizedBox(
-                  width: MediaQuery.of(context).size.width / 6,
-                  child: TextFormField(
-                    decoration: const InputDecoration(
-                        labelText:
-                            'Sentence (use <f/> tag to add word placeholders)'),
-                    initialValue: widget.controller.sentence,
-                    onChanged: (value) {
-                      widget.controller.sentence = value;
-                    },
-                  )),
-              SizedBox(
-                  width: MediaQuery.of(context).size.width / 6,
-                  child: TextFormField(
-                    decoration: const InputDecoration(labelText: 'Solution'),
-                    initialValue: widget.controller.solution,
-                    onChanged: (value) {
-                      widget.controller.solution = value;
-                    },
-                  )),
-              SizedBox(
-                  width: MediaQuery.of(context).size.width / 6,
-                  child: TextFormField(
-                    decoration: const InputDecoration(labelText: 'Translation'),
-                    initialValue: widget.controller.translation,
-                    onChanged: (value) {
-                      widget.controller.translation = value;
-                    },
-                  )),
-              SizedBox(
-                  width: MediaQuery.of(context).size.width / 6,
-                  child: TextFormField(
-                    decoration: const InputDecoration(
-                        labelText: 'Options (comma separated)'),
-                    initialValue: widget.controller.options,
-                    onChanged: (value) {
-                      widget.controller.options = value;
-                    },
-                  )),
-              const SizedBox(
-                width: 9,
+                width: MediaQuery.of(context).size.width / 6,
+                child: TextFormField(
+                  decoration: const InputDecoration(
+                    labelText:
+                        'Sentence (use <f/> tag to add word placeholders)',
+                  ),
+                  initialValue: widget.controller.sentence,
+                  onChanged: (value) {
+                    widget.controller.sentence = value;
+                  },
+                ),
               ),
+              SizedBox(
+                width: MediaQuery.of(context).size.width / 6,
+                child: TextFormField(
+                  decoration: const InputDecoration(labelText: 'Solution'),
+                  initialValue: widget.controller.solution,
+                  onChanged: (value) {
+                    widget.controller.solution = value;
+                  },
+                ),
+              ),
+              SizedBox(
+                width: MediaQuery.of(context).size.width / 6,
+                child: TextFormField(
+                  decoration: const InputDecoration(labelText: 'Translation'),
+                  initialValue: widget.controller.translation,
+                  onChanged: (value) {
+                    widget.controller.translation = value;
+                  },
+                ),
+              ),
+              SizedBox(
+                width: MediaQuery.of(context).size.width / 6,
+                child: TextFormField(
+                  decoration: const InputDecoration(
+                    labelText: 'Options (comma separated)',
+                  ),
+                  initialValue: widget.controller.options,
+                  onChanged: (value) {
+                    widget.controller.options = value;
+                  },
+                ),
+              ),
+              const SizedBox(width: 9),
               soundUrl.isEmpty
                   ? Dropzone(
                       width: 200,
@@ -118,12 +124,12 @@ class _ExerciseItemWidgetState extends State<ExerciseItemWidget> {
                       mimeErrorMessage: 'Only audio/mp3 and audio/mpeg allowed',
                       onFileUploaded:
                           (String downloadUrl, String? thumbnailUrl) {
-                        soundFuture = widget.setSourceUrl(downloadUrl);
-                        setState(() {
-                          soundUrl = downloadUrl;
-                          widget.controller.soundUrl = soundUrl;
-                        });
-                      },
+                            soundFuture = widget.setSourceUrl(downloadUrl);
+                            setState(() {
+                              soundUrl = downloadUrl;
+                              widget.controller.soundUrl = soundUrl;
+                            });
+                          },
                     )
                   : Column(
                       children: [
@@ -133,54 +139,58 @@ class _ExerciseItemWidgetState extends State<ExerciseItemWidget> {
                               color: Colors.black,
                             ),
                           )
-                        else if (isPlaying && soundUrl == widget.controller.soundUrl)
+                        else if (isPlaying &&
+                            soundUrl == widget.controller.soundUrl)
                           IconButton(
-                              onPressed: () {
-                                widget.pauseAudio();
-                              },
-                              icon: const Icon(Icons.pause))
+                            onPressed: () {
+                              widget.pauseAudio();
+                            },
+                            icon: const Icon(Icons.pause),
+                          )
                         else
                           IconButton(
-                              onPressed: () async {
-                                soundFuture = widget.setSourceUrl(soundUrl);
-                                setState(() {
-                                  loadingAudio = true;
-                                });
-                                await soundFuture;
-                                setState(() {
-                                  loadingAudio = false;
-                                });
-                                widget.resumeAudio();
-                                StreamSubscription<void>? subscription;
-                                subscription = widget.onPlayerStateChanged.listen((event) {
+                            onPressed: () async {
+                              soundFuture = widget.setSourceUrl(soundUrl);
+                              setState(() {
+                                loadingAudio = true;
+                              });
+                              await soundFuture;
+                              setState(() {
+                                loadingAudio = false;
+                              });
+                              widget.resumeAudio();
+                              StreamSubscription<void>? subscription;
+                              subscription = widget.onPlayerStateChanged.listen(
+                                (event) {
                                   setState(() {
                                     isPlaying = !isPlaying;
                                   });
-                                  if(isPlaying == false) {
+                                  if (isPlaying == false) {
                                     subscription?.cancel();
                                   }
-                                });
-                                
-                              },
-                              icon: const Icon(Icons.play_arrow)),
-                        TextButton(
-                            onPressed: () {
-                              setState(() {
-                                soundUrl = '';
-                                widget.controller.soundUrl = '';
-                              });
+                                },
+                              );
                             },
-                            child: const Text('Replace the sound'))
+                            icon: const Icon(Icons.play_arrow),
+                          ),
+                        TextButton(
+                          onPressed: () {
+                            setState(() {
+                              soundUrl = '';
+                              widget.controller.soundUrl = '';
+                            });
+                          },
+                          child: const Text('Replace the sound'),
+                        ),
                       ],
                     ),
-              const SizedBox(
-                width: 9,
-              ),
+              const SizedBox(width: 9),
               IconButton(
-                  onPressed: () {
-                    widget.onRemove();
-                  },
-                  icon: const Icon(Icons.delete))
+                onPressed: () {
+                  widget.onRemove();
+                },
+                icon: const Icon(Icons.delete),
+              ),
             ],
           ),
         ),

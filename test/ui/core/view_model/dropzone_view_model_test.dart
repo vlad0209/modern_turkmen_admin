@@ -19,6 +19,7 @@ void main() {
   late MockAuthRepository mockAuthRepository;
   late MockDropzoneViewController mockController;
   late ProviderContainer container;
+  final fakeFile = FakeDropzoneFile();
 
   setUp(() {
     mockFileRepository = MockFileRepository();
@@ -102,12 +103,14 @@ void main() {
 
     test('pickFile uploads files when not uploading', () async {
       final mockFile = MockPlatformFile();
-      when(mockFileRepository.pickFiles(any, any))
-          .thenAnswer((_) async => [mockFile]);
+      when(
+        mockFileRepository.pickFiles(any, any),
+      ).thenAnswer((_) async => [mockFile]);
       when(mockAuthRepository.isLoggedIn).thenReturn(true);
       when(mockAuthRepository.currentUserId).thenReturn('user123');
-      when(mockFileRepository.uploadFile(any, any, any, any))
-          .thenAnswer((_) async {});
+      when(
+        mockFileRepository.uploadFile(any, any, any, any),
+      ).thenAnswer((_) async {});
 
       final allowedMimeTypes = ['image/png'];
       const isMultiple = false;
@@ -121,8 +124,9 @@ void main() {
 
     test('acceptFile returns early when user not logged in', () async {
       when(mockAuthRepository.isLoggedIn).thenReturn(false);
-      when(mockController.getFileData(any))
-          .thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
+      when(
+        mockController.getFileData(any),
+      ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
 
       final allowedMimeTypes = ['image/png'];
       const isMultiple = false;
@@ -130,7 +134,7 @@ void main() {
       final viewModel = container.read(provider.notifier);
       viewModel.setController(mockController);
 
-      await viewModel.acceptFile('event', (url, name) {});
+      await viewModel.acceptFile(fakeFile, (url, name) {});
 
       final state = container.read(provider);
       expect(state.isUploading, false);
@@ -140,11 +144,13 @@ void main() {
     test('acceptFile uploads file when user logged in', () async {
       when(mockAuthRepository.isLoggedIn).thenReturn(true);
       when(mockAuthRepository.currentUserId).thenReturn('user123');
-      when(mockController.getFileData(any))
-          .thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
+      when(
+        mockController.getFileData(any),
+      ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
       when(mockController.getFilename(any)).thenAnswer((_) async => 'test.png');
-      when(mockFileRepository.uploadFile(any, any, any, any))
-          .thenAnswer((_) async {});
+      when(
+        mockFileRepository.uploadFile(any, any, any, any),
+      ).thenAnswer((_) async {});
 
       final allowedMimeTypes = ['image/png'];
       const isMultiple = false;
@@ -152,29 +158,34 @@ void main() {
       final viewModel = container.read(provider.notifier);
       viewModel.setController(mockController);
 
-      await viewModel.acceptFile('event', (url, name) {});
+      await viewModel.acceptFile(fakeFile, (url, name) {});
 
-      verify(mockController.getFileData('event')).called(1);
-      verify(mockController.getFilename('event')).called(1);
-      verify(mockFileRepository.uploadFile(
-              'test.png', [1, 2, 3], 'user123', any))
-          .called(1);
+      verify(mockController.getFileData(fakeFile)).called(1);
+      verify(mockController.getFilename(fakeFile)).called(1);
+      verify(
+        mockFileRepository.uploadFile('test.png', [1, 2, 3], 'user123', any),
+      ).called(1);
     });
 
     test('_uploadFile sets error when mime type not allowed', () async {
       when(mockAuthRepository.isLoggedIn).thenReturn(true);
       when(mockAuthRepository.currentUserId).thenReturn('user123');
-      when(mockController.getFileData(any))
-          .thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
-      when(mockController.getFilename(any)).thenAnswer((_) async => 'test.txt'); // Wrong mime type
+      when(
+        mockController.getFileData(any),
+      ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
+      when(
+        mockController.getFilename(any),
+      ).thenAnswer((_) async => 'test.txt'); // Wrong mime type
 
-      final allowedMimeTypes = ['image/png']; // Only allows PNG, but file is .txt
+      final allowedMimeTypes = [
+        'image/png',
+      ]; // Only allows PNG, but file is .txt
       const isMultiple = false;
       final provider = dropzoneViewModelProvider(allowedMimeTypes, isMultiple);
       final viewModel = container.read(provider.notifier);
       viewModel.setController(mockController);
 
-      await viewModel.acceptFile('event', (url, name) {});
+      await viewModel.acceptFile(fakeFile, (url, name) {});
 
       final state = container.read(provider);
       expect(state.isError, true);
@@ -184,11 +195,13 @@ void main() {
     test('_uploadFile handles exceptions', () async {
       when(mockAuthRepository.isLoggedIn).thenReturn(true);
       when(mockAuthRepository.currentUserId).thenReturn('user123');
-      when(mockController.getFileData(any))
-          .thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
+      when(
+        mockController.getFileData(any),
+      ).thenAnswer((_) async => Uint8List.fromList([1, 2, 3]));
       when(mockController.getFilename(any)).thenAnswer((_) async => 'test.png');
-      when(mockFileRepository.uploadFile(any, any, any, any))
-          .thenThrow(Exception('Upload failed'));
+      when(
+        mockFileRepository.uploadFile(any, any, any, any),
+      ).thenThrow(Exception('Upload failed'));
 
       final allowedMimeTypes = ['image/png'];
       const isMultiple = false;
@@ -196,7 +209,7 @@ void main() {
       final viewModel = container.read(provider.notifier);
       viewModel.setController(mockController);
 
-      await viewModel.acceptFile('event', (url, name) {});
+      await viewModel.acceptFile(fakeFile, (url, name) {});
 
       final state = container.read(provider);
       expect(state.isUploading, false);
@@ -208,7 +221,9 @@ void main() {
 class MockPlatformFile extends Mock implements XFile {
   @override
   String get name => 'test.png';
-  
+
   @override
   Future<Uint8List> readAsBytes() async => Uint8List.fromList([1, 2, 3]);
 }
+
+class FakeDropzoneFile extends Fake implements DropzoneFileInterface {}

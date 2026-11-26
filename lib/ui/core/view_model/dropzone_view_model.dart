@@ -48,7 +48,7 @@ class DropzoneViewModel extends _$DropzoneViewModel {
     state = state.copyWith(isError: isError);
   }
 
-  Future<void> acceptFile(dynamic event, Function(String, String?) onSuccess) async {
+  Future<void> acceptFile(DropzoneFileInterface event, Function(String, String?) onSuccess) async {
     state = state.copyWith(isUploading: true, isHighlighted: false, isError: false);
     final bytes = await _controller.getFileData(event);
     

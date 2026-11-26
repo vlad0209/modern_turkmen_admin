@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -15,8 +15,12 @@ import 'package:modern_turkmen_admin/domain/models/tutorial/tutorial.dart';
 
 import 'add_exercise_screen_test.mocks.dart';
 
-@GenerateMocks([TutorialRepository, ExerciseRepository, AudioRepository, AuthRepository])
-
+@GenerateMocks([
+  TutorialRepository,
+  ExerciseRepository,
+  AudioRepository,
+  AuthRepository,
+])
 void main() {
   late MockTutorialRepository mockTutorialRepository;
   late MockExerciseRepository mockExerciseRepository;
@@ -28,17 +32,15 @@ void main() {
     mockExerciseRepository = MockExerciseRepository();
     mockAudioRepository = MockAudioRepository();
     mockAuthRepository = MockAuthRepository();
-    
+
     // Setup default stubs for AudioRepository
-    when(mockAudioRepository.getPlayerStateStream())
-        .thenAnswer((_) => const Stream<void>.empty());
-    when(mockAudioRepository.setSourceUrl(any))
-        .thenAnswer((_) async {});
-    when(mockAudioRepository.pauseAudio())
-        .thenAnswer((_) async {});
-    when(mockAudioRepository.resumeAudio())
-        .thenAnswer((_) async {});
-    
+    when(
+      mockAudioRepository.getPlayerStateStream(),
+    ).thenAnswer((_) => const Stream<void>.empty());
+    when(mockAudioRepository.setSourceUrl(any)).thenAnswer((_) async {});
+    when(mockAudioRepository.pauseAudio()).thenAnswer((_) async {});
+    when(mockAudioRepository.resumeAudio()).thenAnswer((_) async {});
+
     // Setup default stubs for AuthRepository
     when(mockAuthRepository.isLoggedIn).thenReturn(true);
     when(mockAuthRepository.currentUserId).thenReturn('test-user-id');
@@ -63,8 +65,9 @@ void main() {
     String? errorMessage,
   }) {
     if (shouldError) {
-      when(mockTutorialRepository.getTutorial(tutorialId))
-          .thenThrow(Exception(errorMessage ?? 'Test error'));
+      when(
+        mockTutorialRepository.getTutorial(tutorialId),
+      ).thenThrow(Exception(errorMessage ?? 'Test error'));
     } else {
       const tutorial = Tutorial(
         id: 'test-id',
@@ -77,8 +80,10 @@ void main() {
         publicEn: true,
         publicRu: true,
       );
-      when(mockTutorialRepository.getTutorial(tutorialId))
-          .thenAnswer((_) async => tutorial.copyWith(titleEn: tutorialName ?? 'Test Tutorial'));
+      when(mockTutorialRepository.getTutorial(tutorialId)).thenAnswer(
+        (_) async =>
+            tutorial.copyWith(titleEn: tutorialName ?? 'Test Tutorial'),
+      );
     }
 
     return UncontrolledProviderScope(
@@ -95,10 +100,8 @@ void main() {
           routes: [
             GoRoute(
               path: '/',
-              builder: (context, state) => AddExerciseScreen(
-                tutorialId: tutorialId,
-                language: language,
-              ),
+              builder: (context, state) =>
+                  AddExerciseScreen(tutorialId: tutorialId, language: language),
             ),
           ],
         ),
@@ -107,26 +110,30 @@ void main() {
   }
 
   group('AddExerciseScreen', () {
-    testWidgets('shows loading indicator when state is loading', (tester) async {
+    testWidgets('shows loading indicator when state is loading', (
+      tester,
+    ) async {
       // Set up delayed response to simulate loading
-      when(mockTutorialRepository.getTutorial(any))
-          .thenAnswer((_) => Future.delayed(const Duration(seconds: 1), 
-              () => const Tutorial(
-                id: 'test-id',
-                titleEn: 'Test Tutorial',
-                titleRu: '',
-                thumbUrl: '',
-                imageUrl: '',
-                contentEn: '',
-                contentRu: '',
-                publicEn: true,
-                publicRu: true,
-              )));
-      
-      await tester.pumpWidget(createTestWidget(
-        tutorialId: 'test-id',
-        language: 'en',
-      ));
+      when(mockTutorialRepository.getTutorial(any)).thenAnswer(
+        (_) => Future.delayed(
+          const Duration(seconds: 1),
+          () => const Tutorial(
+            id: 'test-id',
+            titleEn: 'Test Tutorial',
+            titleRu: '',
+            thumbUrl: '',
+            imageUrl: '',
+            contentEn: '',
+            contentRu: '',
+            publicEn: true,
+            publicRu: true,
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(
+        createTestWidget(tutorialId: 'test-id', language: 'en'),
+      );
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(find.byType(MainLayout), findsNothing);
@@ -134,13 +141,15 @@ void main() {
 
     testWidgets('shows error message when state has error', (tester) async {
       const error = 'Test error';
-      await tester.pumpWidget(createTestWidget(
-        tutorialId: 'test-id',
-        language: 'en',
-        shouldError: true,
-        errorMessage: error,
-      ));
-      
+      await tester.pumpWidget(
+        createTestWidget(
+          tutorialId: 'test-id',
+          language: 'en',
+          shouldError: true,
+          errorMessage: error,
+        ),
+      );
+
       await tester.pumpAndSettle();
 
       expect(find.text('Error: Exception: $error'), findsOneWidget);
@@ -148,4 +157,3 @@ void main() {
     });
   });
 }
-

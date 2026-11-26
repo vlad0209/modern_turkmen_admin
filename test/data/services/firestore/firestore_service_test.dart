@@ -226,9 +226,11 @@ void main() {
               .collection('tutorials/$tutorialId/exercises_$languageCode'))
           .thenReturn(mockCollection);
       when(mockCollection.add(any)).thenAnswer((_) async => mockDocumentRef);
+      when(mockDocumentRef.id).thenReturn('newExercise123');
 
-      await service.createExercise(tutorialId, languageCode, exercise);
+      final id = await service.createExercise(tutorialId, languageCode, exercise);
 
+      expect(id, 'newExercise123');
       verify(mockCollection.add(any)).called(1);
     });
   });

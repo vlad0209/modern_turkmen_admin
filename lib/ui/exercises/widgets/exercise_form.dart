@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_turkmen_admin/ui/exercises/widgets/exercise_item.dart';
 
 import '../../../domain/models/exercise/exercise.dart';
@@ -18,21 +18,22 @@ class ExerciseForm extends StatefulWidget {
   final Future<String> Function(Map<String, dynamic>) createExercise;
   final Future<void> Function(Map<String, dynamic>) updateExercise;
 
-  const ExerciseForm(
-      {super.key,
-      required this.action,
-      required this.onSuccess,
-      required this.onFail,
-      required this.tutorialId,
-      required this.languageCode,
-      required this.setSourceUrl,
-      required this.onPlayerStateChanged,
-      required this.pauseAudio,
-      required this.resumeAudio,
-      required this.createExercise,
-      required this.updateExercise,
-      this.id,
-      this.exercise});
+  const ExerciseForm({
+    super.key,
+    required this.action,
+    required this.onSuccess,
+    required this.onFail,
+    required this.tutorialId,
+    required this.languageCode,
+    required this.setSourceUrl,
+    required this.onPlayerStateChanged,
+    required this.pauseAudio,
+    required this.resumeAudio,
+    required this.createExercise,
+    required this.updateExercise,
+    this.id,
+    this.exercise,
+  });
 
   @override
   State<ExerciseForm> createState() => _ExerciseFormState();
@@ -109,8 +110,9 @@ class _ExerciseFormState extends State<ExerciseForm> {
                     child: TextFormField(
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                          labelText: 'Order number',
-                          border: OutlineInputBorder()),
+                        labelText: 'Order number',
+                        border: OutlineInputBorder(),
+                      ),
                       controller: _orderNumberController,
                     ),
                   ),
@@ -118,8 +120,9 @@ class _ExerciseFormState extends State<ExerciseForm> {
                     margin: const EdgeInsets.only(top: 11),
                     child: TextFormField(
                       decoration: const InputDecoration(
-                          labelText: 'Description',
-                          border: OutlineInputBorder()),
+                        labelText: 'Description',
+                        border: OutlineInputBorder(),
+                      ),
                       controller: _descriptionController,
                       minLines: 8,
                       maxLines: 11,
@@ -135,9 +138,9 @@ class _ExerciseFormState extends State<ExerciseForm> {
                     margin: const EdgeInsets.only(top: 11),
                     child: TextFormField(
                       decoration: const InputDecoration(
-                          labelText:
-                              'Example (use <f></f> tag to add word tags)',
-                          border: OutlineInputBorder()),
+                        labelText: 'Example (use <f></f> tag to add word tags)',
+                        border: OutlineInputBorder(),
+                      ),
                       controller: _exampleController,
                       minLines: 8,
                       maxLines: 11,
@@ -153,8 +156,9 @@ class _ExerciseFormState extends State<ExerciseForm> {
                     margin: const EdgeInsets.only(top: 11),
                     child: TextFormField(
                       decoration: const InputDecoration(
-                          labelText: 'Example translation',
-                          border: OutlineInputBorder()),
+                        labelText: 'Example translation',
+                        border: OutlineInputBorder(),
+                      ),
                       controller: _exampleTranslationController,
                       minLines: 8,
                       maxLines: 11,
@@ -175,12 +179,8 @@ class _ExerciseFormState extends State<ExerciseForm> {
                   ),
                   Column(
                     children: [
-                      Column(
-                        children: items.cast(),
-                      ),
-                      const SizedBox(
-                        height: 9,
-                      ),
+                      Column(children: items.cast()),
+                      const SizedBox(height: 9),
                       IconButton(
                         onPressed: addItem,
                         icon: const Icon(Icons.add),
@@ -190,22 +190,25 @@ class _ExerciseFormState extends State<ExerciseForm> {
                   Container(
                     margin: const EdgeInsets.only(top: 11),
                     child: FutureBuilder(
-                        future: _pendingRequest,
-                        builder: (context, asyncSnapshot) {
-                          return ElevatedButton(
-                              onPressed: () =>
-                                  asyncSnapshot.connectionState !=
-                                          ConnectionState.waiting
-                                      ? submitForm()
-                                      : null,
-                              child: asyncSnapshot.connectionState ==
-                                      ConnectionState.waiting
-                                  ? const CircularProgressIndicator(
-                                      color: Colors.white,
-                                    )
-                                  : const Text('Save'));
-                        }),
-                  )
+                      future: _pendingRequest,
+                      builder: (context, asyncSnapshot) {
+                        return ElevatedButton(
+                          onPressed: () =>
+                              asyncSnapshot.connectionState !=
+                                  ConnectionState.waiting
+                              ? submitForm()
+                              : null,
+                          child:
+                              asyncSnapshot.connectionState ==
+                                  ConnectionState.waiting
+                              ? const CircularProgressIndicator(
+                                  color: Colors.white,
+                                )
+                              : const Text('Save'),
+                        );
+                      },
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -223,17 +226,19 @@ class _ExerciseFormState extends State<ExerciseForm> {
         'example': _exampleController.text,
         'example_translation': _exampleTranslationController.text,
         'items': items
-            .map((item) => {
-                  'options': item.controller.options
-                      .split(',')
-                      .map((e) => e.trim())
-                      .toList(),
-                  'sentence': item.controller.sentence,
-                  'solution': item.controller.solution,
-                  'sound': item.controller.soundUrl,
-                  'translation': item.controller.translation
-                })
-            .toList()
+            .map(
+              (item) => {
+                'options': item.controller.options
+                    .split(',')
+                    .map((e) => e.trim())
+                    .toList(),
+                'sentence': item.controller.sentence,
+                'solution': item.controller.solution,
+                'sound': item.controller.soundUrl,
+                'translation': item.controller.translation,
+              },
+            )
+            .toList(),
       };
 
       try {
@@ -262,22 +267,29 @@ class _ExerciseFormState extends State<ExerciseForm> {
 
   void addItem() {
     final controller = ExerciseItemController(
-        soundUrl: '', options: '', sentence: '', solution: '', translation: '');
+      soundUrl: '',
+      options: '',
+      sentence: '',
+      solution: '',
+      translation: '',
+    );
     setState(() {
       Key key = Key('item_${items.length + 1}');
-      items.add(ExerciseItemWidget(
-        key: key,
-        onRemove: () {
-          setState(() {
-            items.removeWhere((item) => item.key == key);
-          });
-        },
-        controller: controller,
-        setSourceUrl: widget.setSourceUrl,
-        onPlayerStateChanged: widget.onPlayerStateChanged,
-        pauseAudio: widget.pauseAudio,
-        resumeAudio: widget.resumeAudio,
-      ));
+      items.add(
+        ExerciseItemWidget(
+          key: key,
+          onRemove: () {
+            setState(() {
+              items.removeWhere((item) => item.key == key);
+            });
+          },
+          controller: controller,
+          setSourceUrl: widget.setSourceUrl,
+          onPlayerStateChanged: widget.onPlayerStateChanged,
+          pauseAudio: widget.pauseAudio,
+          resumeAudio: widget.resumeAudio,
+        ),
+      );
     });
   }
 }

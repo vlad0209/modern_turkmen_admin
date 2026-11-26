@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mockito/mockito.dart';
@@ -70,12 +70,12 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
     });
 
-
-
-
-
-    testWidgets('calls pickFiles on repository when TextButton is pressed', (tester) async {
-      when(mockFileRepository.pickFiles(any, any)).thenAnswer((_) async => null);
+    testWidgets('calls pickFiles on repository when TextButton is pressed', (
+      tester,
+    ) async {
+      when(
+        mockFileRepository.pickFiles(any, any),
+      ).thenAnswer((_) async => null);
 
       await tester.pumpWidget(
         UncontrolledProviderScope(

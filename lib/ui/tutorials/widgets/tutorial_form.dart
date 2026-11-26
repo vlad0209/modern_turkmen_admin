@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_turkmen_admin/domain/models/tutorial/tutorial.dart';
 import 'package:modern_turkmen_admin/ui/core/ui/dropzone.dart';
 
@@ -11,15 +11,16 @@ class TutorialForm extends StatefulWidget {
   final Future<String> Function(Map<String, dynamic>) addTutorial;
   final Future Function(Map<String, dynamic>) updateTutorial;
 
-  const TutorialForm(
-      {super.key,
-      required this.action,
-      required this.onSuccess,
-      required this.onFail,
-      required this.addTutorial,
-      required this.updateTutorial,
-      this.id,
-      this.tutorial,});
+  const TutorialForm({
+    super.key,
+    required this.action,
+    required this.onSuccess,
+    required this.onFail,
+    required this.addTutorial,
+    required this.updateTutorial,
+    this.id,
+    this.tutorial,
+  });
 
   @override
   State<TutorialForm> createState() => _TutorialFormState();
@@ -30,7 +31,8 @@ class _TutorialFormState extends State<TutorialForm> {
   final TextEditingController _russianNameController = TextEditingController();
   final TextEditingController _englishContentController =
       TextEditingController();
-  final TextEditingController _russianContentController = TextEditingController();
+  final TextEditingController _russianContentController =
+      TextEditingController();
 
   Future<dynamic>? _pendingRequest;
   final _formKey = GlobalKey<FormState>();
@@ -75,8 +77,9 @@ class _TutorialFormState extends State<TutorialForm> {
                     Container(
                       margin: const EdgeInsets.only(top: 11),
                       child: TextFormField(
-                        decoration:
-                            const InputDecoration(labelText: 'English Name'),
+                        decoration: const InputDecoration(
+                          labelText: 'English Name',
+                        ),
                         controller: _englishNameController,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -89,8 +92,9 @@ class _TutorialFormState extends State<TutorialForm> {
                     Container(
                       margin: const EdgeInsets.only(top: 11),
                       child: TextFormField(
-                        decoration:
-                            const InputDecoration(labelText: 'Russian Name'),
+                        decoration: const InputDecoration(
+                          labelText: 'Russian Name',
+                        ),
                         controller: _russianNameController,
                       ),
                     ),
@@ -98,8 +102,9 @@ class _TutorialFormState extends State<TutorialForm> {
                       margin: const EdgeInsets.only(top: 11),
                       child: TextFormField(
                         maxLines: 10,
-                        decoration:
-                            const InputDecoration(labelText: 'English Content'),
+                        decoration: const InputDecoration(
+                          labelText: 'English Content',
+                        ),
                         controller: _englishContentController,
                       ),
                     ),
@@ -107,35 +112,39 @@ class _TutorialFormState extends State<TutorialForm> {
                       margin: const EdgeInsets.only(top: 11),
                       child: TextFormField(
                         maxLines: 10,
-                        decoration:
-                            const InputDecoration(labelText: 'Russian Content'),
+                        decoration: const InputDecoration(
+                          labelText: 'Russian Content',
+                        ),
                         controller: _russianContentController,
                       ),
                     ),
                     Container(
-                        margin: const EdgeInsets.only(top: 11),
-                        child: image.isEmpty
-                            ? Dropzone(
-                                label: 'Upload image of the tutorial',
-                                onFileUploaded: (String downloadUrl, String? thumbnailUrl) {
-                                  setState(() {
-                                    image = downloadUrl;
-                                    thumb = thumbnailUrl ?? '';
-                                  });
-                                },
-                              )
-                            : Column(
-                                children: [
-                                  Image.network(image),
-                                  TextButton(
-                                      onPressed: () {
-                                        setState(() {
-                                          image = '';
-                                        });
-                                      },
-                                      child: const Text('Replace the image'))
-                                ],
-                              )),
+                      margin: const EdgeInsets.only(top: 11),
+                      child: image.isEmpty
+                          ? Dropzone(
+                              label: 'Upload image of the tutorial',
+                              onFileUploaded:
+                                  (String downloadUrl, String? thumbnailUrl) {
+                                    setState(() {
+                                      image = downloadUrl;
+                                      thumb = thumbnailUrl ?? '';
+                                    });
+                                  },
+                            )
+                          : Column(
+                              children: [
+                                Image.network(image),
+                                TextButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      image = '';
+                                    });
+                                  },
+                                  child: const Text('Replace the image'),
+                                ),
+                              ],
+                            ),
+                    ),
                     Container(
                       margin: const EdgeInsets.only(top: 11),
                       child: Row(
@@ -148,7 +157,7 @@ class _TutorialFormState extends State<TutorialForm> {
                               });
                             },
                           ),
-                          const Text('Public in English')
+                          const Text('Public in English'),
                         ],
                       ),
                     ),
@@ -164,7 +173,7 @@ class _TutorialFormState extends State<TutorialForm> {
                               });
                             },
                           ),
-                          const Text('Public in Russian')
+                          const Text('Public in Russian'),
                         ],
                       ),
                     ),
@@ -174,16 +183,22 @@ class _TutorialFormState extends State<TutorialForm> {
                         future: _pendingRequest,
                         builder: (context, asyncSnapshot) {
                           return ElevatedButton(
-                              onPressed: () => asyncSnapshot.connectionState == ConnectionState.waiting ? null : submitForm(),
-                              child: asyncSnapshot.connectionState ==
-                                      ConnectionState.waiting
-                                  ? const CircularProgressIndicator(
-                                      color: Colors.white,
-                                    )
-                                  : const Text('Save'));
-                        }
+                            onPressed: () =>
+                                asyncSnapshot.connectionState ==
+                                    ConnectionState.waiting
+                                ? null
+                                : submitForm(),
+                            child:
+                                asyncSnapshot.connectionState ==
+                                    ConnectionState.waiting
+                                ? const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  )
+                                : const Text('Save'),
+                          );
+                        },
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -195,9 +210,7 @@ class _TutorialFormState extends State<TutorialForm> {
   }
 
   void submitForm() async {
-
     if (_formKey.currentState!.validate()) {
-      
       Map<String, dynamic> data = {
         'title_en': _englishNameController.text,
         'title_ru': _russianNameController.text,

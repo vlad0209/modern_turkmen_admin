@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -48,35 +48,41 @@ void main() {
           authRepositoryProvider.overrideWithValue(mockAuthRepository),
         ],
       ),
-      child: MaterialApp.router(
-        routerConfig: router,
-      ),
+      child: MaterialApp.router(routerConfig: router),
     );
   }
 
   group('MainLayout Widget Tests', () {
     testWidgets('should display provided title and body', (tester) async {
-      await tester.pumpWidget(createTestWidget(
-        title: const Text('Custom Title'),
-        body: const Text('Custom Body'),
-      ));
+      await tester.pumpWidget(
+        createTestWidget(
+          title: const Text('Custom Title'),
+          body: const Text('Custom Body'),
+        ),
+      );
 
       expect(find.text('Custom Title'), findsOneWidget);
       expect(find.text('Custom Body'), findsOneWidget);
     });
 
-    testWidgets('should display floating action button when provided', (tester) async {
-      await tester.pumpWidget(createTestWidget(
-        floatActionButton: FloatingActionButton(
-          onPressed: () {},
-          child: const Icon(Icons.add),
+    testWidgets('should display floating action button when provided', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        createTestWidget(
+          floatActionButton: FloatingActionButton(
+            onPressed: () {},
+            child: const Icon(Icons.add),
+          ),
         ),
-      ));
+      );
 
       expect(find.byType(FloatingActionButton), findsOneWidget);
     });
 
-    testWidgets('should display drawer with logo and tutorials menu', (tester) async {
+    testWidgets('should display drawer with logo and tutorials menu', (
+      tester,
+    ) async {
       await tester.pumpWidget(createTestWidget());
 
       await tester.tap(find.byIcon(Icons.menu));
@@ -86,7 +92,9 @@ void main() {
       expect(find.text('Tutorials'), findsOneWidget);
     });
 
-    testWidgets('should navigate to tutorials when drawer item is tapped', (tester) async {
+    testWidgets('should navigate to tutorials when drawer item is tapped', (
+      tester,
+    ) async {
       await tester.pumpWidget(createTestWidget());
 
       await tester.tap(find.byIcon(Icons.menu));
@@ -107,7 +115,7 @@ void main() {
 
     testWidgets('calls signOut when Sign Out button is tapped', (tester) async {
       when(mockAuthRepository.signOut()).thenAnswer((_) async {});
-      
+
       await tester.pumpWidget(createTestWidget());
 
       await tester.tap(find.text('Sign Out'));
@@ -116,7 +124,9 @@ void main() {
       verify(mockAuthRepository.signOut()).called(1);
     });
 
-    testWidgets('should select tutorials menu item when on tutorials route', (tester) async {
+    testWidgets('should select tutorials menu item when on tutorials route', (
+      tester,
+    ) async {
       await tester.pumpWidget(createTestWidget(initialLocation: '/tutorials'));
 
       await tester.tap(find.byIcon(Icons.menu));

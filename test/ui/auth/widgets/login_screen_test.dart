@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,11 +21,9 @@ void main() {
 
   Widget createTestWidget() {
     final container = ProviderContainer(
-      overrides: [
-        authRepositoryProvider.overrideWithValue(mockAuthRepository),
-      ],
+      overrides: [authRepositoryProvider.overrideWithValue(mockAuthRepository)],
     );
-    
+
     return UncontrolledProviderScope(
       container: container,
       child: MaterialApp.router(
@@ -37,7 +35,8 @@ void main() {
             ),
             GoRoute(
               path: '/tutorials',
-              builder: (context, state) => const Scaffold(body: Text('Tutorials')),
+              builder: (context, state) =>
+                  const Scaffold(body: Text('Tutorials')),
             ),
           ],
         ),
@@ -68,27 +67,46 @@ void main() {
     });
 
     testWidgets('calls login when form is valid', (tester) async {
-      when(mockAuthRepository.login(email: anyNamed('email'), password: anyNamed('password')))
-          .thenAnswer((_) async {});
+      when(
+        mockAuthRepository.login(
+          email: anyNamed('email'),
+          password: anyNamed('password'),
+        ),
+      ).thenAnswer((_) async {});
 
       await tester.pumpWidget(createTestWidget());
 
-      await tester.enterText(find.byType(TextFormField).first, 'test@example.com');
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'test@example.com',
+      );
       await tester.enterText(find.byType(TextFormField).last, 'password123');
       await tester.tap(find.byType(ElevatedButton));
       await tester.pump();
 
-      verify(mockAuthRepository.login(email: 'test@example.com', password: 'password123')).called(1);
+      verify(
+        mockAuthRepository.login(
+          email: 'test@example.com',
+          password: 'password123',
+        ),
+      ).called(1);
     });
 
     testWidgets('shows loading spinner during login', (tester) async {
       final completer = Completer<void>();
-      when(mockAuthRepository.login(email: anyNamed('email'), password: anyNamed('password')))
-          .thenAnswer((_) => completer.future);
+      when(
+        mockAuthRepository.login(
+          email: anyNamed('email'),
+          password: anyNamed('password'),
+        ),
+      ).thenAnswer((_) => completer.future);
 
       await tester.pumpWidget(createTestWidget());
 
-      await tester.enterText(find.byType(TextFormField).first, 'test@example.com');
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'test@example.com',
+      );
       await tester.enterText(find.byType(TextFormField).last, 'password123');
       await tester.tap(find.byType(ElevatedButton));
       await tester.pump();
@@ -97,19 +115,27 @@ void main() {
       expect(find.text('Login'), findsNothing);
 
       completer.complete();
-      await tester.pump();
+      await tester.pumpAndSettle();
 
+      // On success the screen navigates away to /tutorials.
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.text('Login'), findsOneWidget);
+      expect(find.text('Tutorials'), findsOneWidget);
     });
 
     testWidgets('shows error message on login failure', (tester) async {
-      when(mockAuthRepository.login(email: anyNamed('email'), password: anyNamed('password')))
-          .thenThrow(Exception('Login failed'));
+      when(
+        mockAuthRepository.login(
+          email: anyNamed('email'),
+          password: anyNamed('password'),
+        ),
+      ).thenThrow(Exception('Login failed'));
 
       await tester.pumpWidget(createTestWidget());
 
-      await tester.enterText(find.byType(TextFormField).first, 'test@example.com');
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'test@example.com',
+      );
       await tester.enterText(find.byType(TextFormField).last, 'wrongpassword');
       await tester.tap(find.byType(ElevatedButton));
       await tester.pump();
@@ -118,22 +144,38 @@ void main() {
     });
 
     testWidgets('submits form on email field enter', (tester) async {
-      when(mockAuthRepository.login(email: anyNamed('email'), password: anyNamed('password')))
-          .thenAnswer((_) async {});
+      when(
+        mockAuthRepository.login(
+          email: anyNamed('email'),
+          password: anyNamed('password'),
+        ),
+      ).thenAnswer((_) async {});
 
       await tester.pumpWidget(createTestWidget());
 
-      await tester.enterText(find.byType(TextFormField).first, 'test@example.com');
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'test@example.com',
+      );
       await tester.enterText(find.byType(TextFormField).last, 'password123');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
 
-      verify(mockAuthRepository.login(email: 'test@example.com', password: 'password123')).called(1);
+      verify(
+        mockAuthRepository.login(
+          email: 'test@example.com',
+          password: 'password123',
+        ),
+      ).called(1);
     });
 
     testWidgets('submits form on password field enter', (tester) async {
-      when(mockAuthRepository.login(email: anyNamed('email'), password: anyNamed('password')))
-          .thenAnswer((_) async {});
+      when(
+        mockAuthRepository.login(
+          email: anyNamed('email'),
+          password: anyNamed('password'),
+        ),
+      ).thenAnswer((_) async {});
 
       await tester.pumpWidget(createTestWidget());
 
@@ -145,7 +187,12 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
 
-      verify(mockAuthRepository.login(email: 'test@example.com', password: 'password123')).called(1);
+      verify(
+        mockAuthRepository.login(
+          email: 'test@example.com',
+          password: 'password123',
+        ),
+      ).called(1);
     });
   });
 }

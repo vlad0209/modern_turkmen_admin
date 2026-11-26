@@ -1,13 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../view_model/login_view_model.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({
-    super.key,
-  });
+  const LoginScreen({super.key});
 
   @override
   LoginScreenState createState() => LoginScreenState();
@@ -22,10 +20,9 @@ class LoginScreenState extends ConsumerState<LoginScreen> {
 
   void submitForm() async {
     try {
-      final future = ref.read(loginViewModelProvider.notifier).login(
-            email: _email,
-            password: _password,
-          );
+      final future = ref
+          .read(loginViewModelProvider.notifier)
+          .login(email: _email, password: _password);
       setState(() {
         _errorMessage = '';
         _pendingLogin = future;
@@ -50,8 +47,9 @@ class LoginScreenState extends ConsumerState<LoginScreen> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Image(
-                image: AssetImage('assets/images/modern-turkmen-logo.png'),
-                height: 149),
+              image: AssetImage('assets/images/modern-turkmen-logo.png'),
+              height: 149,
+            ),
             SizedBox(
               width: 400.0,
               child: Card(
@@ -72,10 +70,9 @@ class LoginScreenState extends ConsumerState<LoginScreen> {
                               }
                             },
                             decoration: const InputDecoration(
-                                hintText: 'Email',
-                                icon: Icon(
-                                  Icons.mail,
-                                )),
+                              hintText: 'Email',
+                              icon: Icon(Icons.mail),
+                            ),
                             validator: (value) => value!.isEmpty
                                 ? 'Please enter an email address'
                                 : null,
@@ -93,9 +90,7 @@ class LoginScreenState extends ConsumerState<LoginScreen> {
                             },
                             decoration: const InputDecoration(
                               hintText: 'Password',
-                              icon: Icon(
-                                Icons.lock,
-                              ),
+                              icon: Icon(Icons.lock),
                             ),
                             obscureText: true,
                             validator: (value) => value!.isEmpty
@@ -105,35 +100,45 @@ class LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                         Padding(
-                          padding:
-                              const EdgeInsets.fromLTRB(0.0, 16.0, 0.0, 0.0),
+                          padding: const EdgeInsets.fromLTRB(
+                            0.0,
+                            16.0,
+                            0.0,
+                            0.0,
+                          ),
                           child: Text(
                             _errorMessage,
                             style: const TextStyle(color: Colors.red),
                           ),
                         ),
                         Padding(
-                          padding:
-                              const EdgeInsets.fromLTRB(0.0, 8.0, 0.0, 0.0),
+                          padding: const EdgeInsets.fromLTRB(
+                            0.0,
+                            8.0,
+                            0.0,
+                            0.0,
+                          ),
                           child: FutureBuilder(
-                              future: _pendingLogin,
-                              builder: (context, asyncSnapshot) {
-                                return ElevatedButton(
-                                  child: asyncSnapshot.connectionState ==
-                                          ConnectionState.waiting
-                                      ? const CircularProgressIndicator(
-                                          color: Colors.white,
-                                        )
-                                      : const Text('Login'),
-                                  onPressed: () {
-                                    if (_formKey.currentState!.validate()) {
-                                      _formKey.currentState!.save();
+                            future: _pendingLogin,
+                            builder: (context, asyncSnapshot) {
+                              return ElevatedButton(
+                                child:
+                                    asyncSnapshot.connectionState ==
+                                        ConnectionState.waiting
+                                    ? const CircularProgressIndicator(
+                                        color: Colors.white,
+                                      )
+                                    : const Text('Login'),
+                                onPressed: () {
+                                  if (_formKey.currentState!.validate()) {
+                                    _formKey.currentState!.save();
 
-                                      submitForm();
-                                    }
-                                  },
-                                );
-                              }),
+                                    submitForm();
+                                  }
+                                },
+                              );
+                            },
+                          ),
                         ),
                       ],
                     ),
