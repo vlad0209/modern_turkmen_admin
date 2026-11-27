@@ -84,20 +84,24 @@ class ExerciseRepositoryFirestore implements ExerciseRepository {
     String tutorialId,
     String languageCode,
   ) async {
+    List<Exercise> exercises = [];
     final models = await _firestoreService.getExercises(
       tutorialId,
       languageCode,
     );
-    return models.map((model) {
-      return Exercise(
-        id: model.id!,
-        items: model.items.map((map) => ExerciseItem.fromJson(map)).toList(),
-        description: model.description,
-        exampleTranslation: model.exampleTranslation,
-        example: model.example,
-        orderNumber: model.orderNumber,
+    for (var model in models) {
+      exercises.add(
+        Exercise(
+          id: model.id!,
+          items: await compute(_parseExerciseItems, model.items),
+          description: model.description,
+          exampleTranslation: model.exampleTranslation,
+          example: model.example,
+          orderNumber: model.orderNumber,
+        ),
       );
-    }).toList();
+    }
+    return exercises;
   }
 
   @override
