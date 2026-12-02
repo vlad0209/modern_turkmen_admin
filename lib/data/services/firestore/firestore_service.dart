@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 import 'package:modern_turkmen_admin/data/services/firestore/model/exercise/exercise_firestore_model.dart';
 import 'package:modern_turkmen_admin/data/services/firestore/model/tutorial/tutorial_firestore_model.dart';
 
@@ -106,7 +105,7 @@ class FirestoreService {
         .collection('tutorials/$tutorialId/exercises_$languageCode')
         .orderBy('order_number')
         .get();
-    return compute(_parseExercises, querySnapshot.docs);
+    return _parseExercises(querySnapshot.docs);
   }
 
   List<ExerciseFirestoreModel> _parseExercises(

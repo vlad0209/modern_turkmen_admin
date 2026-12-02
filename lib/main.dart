@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:modern_turkmen_admin/ui/tutorials/widgets/add_tutorial_screen.dart';
@@ -17,6 +19,13 @@ import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  if (kIsWeb) {
+    // Safari handles Firestore's default streaming (WebChannel) transport
+    // poorly, which stalls queries for seconds. Long-polling avoids that.
+    FirebaseFirestore.instance.settings = const Settings(
+      webExperimentalForceLongPolling: true,
+    );
+  }
   await FirebaseAuth.instance.userChanges().first;
 
   runApp(const ProviderScope(child: MyApp()));
@@ -89,10 +98,10 @@ class _MyAppState extends ConsumerState<MyApp> {
   }
 
   String? _redirect(BuildContext context, GoRouterState state) {
-    final authRepostiroy = ref.read(authRepositoryProvider);
+    final authRepository = ref.read(authRepositoryProvider);
     final isLoginRoute = state.matchedLocation == '/login';
 
-    if (!authRepostiroy.isLoggedIn && !isLoginRoute) {
+    if (!authRepository.isLoggedIn && !isLoginRoute) {
       return '/login';
     }
     return null;

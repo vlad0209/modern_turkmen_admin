@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:modern_turkmen_admin/data/repositories/exercise/exercise_repository.dart';
 import 'package:modern_turkmen_admin/data/services/firestore/firestore_service.dart';
 import 'package:modern_turkmen_admin/data/services/firestore/model/exercise/exercise_firestore_model.dart';
@@ -29,8 +28,7 @@ class ExerciseRepositoryFirestore implements ExerciseRepository {
     }
     return Exercise(
       id: model.id!,
-      items: await compute(
-        _parseExerciseItems,
+      items: _parseExerciseItems(
         model.items,
       ), //_parseExerciseItems(model.items),
       description: model.description,
@@ -93,7 +91,7 @@ class ExerciseRepositoryFirestore implements ExerciseRepository {
       exercises.add(
         Exercise(
           id: model.id!,
-          items: await compute(_parseExerciseItems, model.items),
+          items: _parseExerciseItems(model.items),
           description: model.description,
           exampleTranslation: model.exampleTranslation,
           example: model.example,
